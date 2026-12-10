@@ -1,34 +1,34 @@
-# LeoMiniGames Hub — cPanel backend v1.0
+# LeoMiniGames Hub — cPanel arka ucu v1.0
 
-Companion backend/frontend for LeoMiniGames v0.4.0.
+LeoMiniGames v0.4.0 için yardımcı arka uç/ön yüz.
 
-Target host:
+Hedef ana makine:
 
 ```text
 https://leominigames.younglion.xyz
 ```
 
-## What lives on cPanel
+## cPanel üzerinde bulunanlar
 
-- responsive public mod catalog frontend
-- private publisher page (`/admin`)
-- PHP API (`/api/v1`)
-- MySQL/MariaDB mod metadata
-- R2 presigned-upload signer
+- duyarlı herkese açık mod kataloğu ön yüzü
+- özel yayıncı sayfası (`/admin`)
+- PHP API'si (`/api/v1`)
+- MySQL/MariaDB mod üstverileri
+- R2 imzalı yükleme URL'si imzalayıcısı
 
-## What does NOT live on cPanel
+## cPanel üzerinde BULUNMAYANLAR
 
-The `.rcc` mod packages themselves. The publisher browser uploads them directly to Cloudflare R2 using a short-lived signed PUT URL.
+Mod paketlerinin kendisi (`.rcc`). Yayıncı tarayıcısı bunları kısa ömürlü, imzalı bir PUT URL'si kullanarak doğrudan Cloudflare R2'ye yükler.
 
-## Authentication model
+## Kimlik doğrulama modeli
 
-There are no user accounts yet. Public users have read-only catalog/download-ticket access. Publishing and disabling mods requires one private Bearer publisher token whose password hash is stored in `config/config.php`.
+Henüz kullanıcı hesapları yoktur. Herkese açık kullanıcılar salt okunur katalog/indirme bileti erişimine sahiptir. Mod yayımlamak ve devre dışı bırakmak için parola özeti `config/config.php` içinde saklanan tek bir özel Bearer yayıncı belirteci gerekir.
 
-Do not give mod authors the publisher token. Authors build an RCC package with the SDK; the publisher reviews and publishes it.
+Mod geliştiricilerine yayıncı belirtecini vermeyin. Geliştiriciler SDK ile bir RCC paketi oluşturur; yayıncı ise paketi inceler ve yayımlar.
 
 ## API
 
-Public:
+Herkese açık:
 
 ```text
 GET /api/v1/health
@@ -37,7 +37,7 @@ GET /api/v1/mods/{id}
 GET /api/v1/mods/{id}/download
 ```
 
-Private publisher:
+Özel yayıncı:
 
 ```text
 POST   /api/v1/admin/upload-url
@@ -45,29 +45,29 @@ POST   /api/v1/admin/mods
 DELETE /api/v1/admin/mods/{id}
 ```
 
-See `docs/API.md` for payloads.
+İstek/yanıt yükleri için `docs/API.md` dosyasına bakın.
 
-## Requirements
+## Gereksinimler
 
 - PHP 8.1+
 - PDO + PDO MySQL
 - JSON
 - OpenSSL
-- cURL recommended (used to verify published R2 objects)
+- cURL önerilir (yayımlanmış R2 nesnelerini doğrulamak için kullanılır)
 - MySQL/MariaDB
-- Apache rewrite support
-- Cloudflare R2 bucket + S3 credentials
+- Apache rewrite desteği
+- Cloudflare R2 bucket + S3 kimlik bilgileri
 
-No Composer packages or Node.js are required on cPanel.
+cPanel üzerinde Composer paketi veya Node.js gerekmez.
 
-## Install
+## Kurulum
 
-Read `CPANEL_INSTALL.md` from start to finish. After creating `config/config.php`, run:
+`CPANEL_INSTALL.md` dosyasını baştan sona okuyun. `config/config.php` dosyasını oluşturduktan sonra şunu çalıştırın:
 
 ```bash
 php tools/self_check.php
 ```
 
+## v1.0.1 R2 tarayıcı yükleme düzeltmesi
 
-## v1.0.1 R2 browser-upload hotfix
-Presigned PUT URLs use the virtual-hosted R2 form `https://<bucket>.<account>.r2.cloudflarestorage.com/<key>`. This lets R2 resolve the bucket during browser OPTIONS preflight and apply the bucket CORS policy. The publisher explicitly sends `Content-Type: application/octet-stream`.
+İmzalı PUT URL'leri, R2'nin sanal ana makine biçimini kullanır: `https://<bucket>.<account>.r2.cloudflarestorage.com/<key>`. Bu biçim, tarayıcının OPTIONS ön kontrolü sırasında R2'nin bucket'ı çözümlemesini ve bucket CORS politikasını uygulamasını sağlar. Yayıncı açıkça `Content-Type: application/octet-stream` gönderir.
