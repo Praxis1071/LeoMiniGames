@@ -1,7 +1,7 @@
 # ExampleTheme 1.2.0
 
-A minimal Graphite Gold theme for the 0.7.3 runtime, using theme API 1. Its small token overlay deliberately inherits most built-in values. The partial card gradient and relative SVG texture demonstrate fallback and package asset roots.
+Tema API'si 1'i kullanan, 0.7.3 çalışma zamanı için hazırlanmış minimal bir Graphite Gold teması. Küçük belirteç katmanı, yerleşik değerlerin çoğunu bilerek devralır. Kısmi kart gradyanı ve göreli SVG dokusu, geri dönüş davranışını ve paket varlık köklerini gösterir.
 
-From the repository root use `python3 tools/sdk/build_package.py theme-sdk/ExampleTheme --rcc /path/to/Qt6/rcc --output build-sdk/example-theme.rcc`, or run build_theme.sh/.bat from any directory. A bare Qt command also works: `rcc --binary --compress-algo zlib theme.qrc -o ExampleTheme.rcc` when run in this example directory.
+Depo kök dizininden `python3 tools/sdk/build_package.py theme-sdk/ExampleTheme --rcc /path/to/Qt6/rcc --output build-sdk/example-theme.rcc` komutunu kullanın veya herhangi bir dizinden build_theme.sh/.bat dosyasını çalıştırın. Bu örnek dizininde çalıştırıldığında yalın Qt komutu da kullanılabilir: `rcc --binary --compress-algo zlib theme.qrc -o ExampleTheme.rcc`.
 
-Install via Theme Market/local host integration; the package is not a game/native plugin. See the [Theme SDK guide](../README.md), [theme format](../../docs/THEMING.md) and [developer licensing](../../docs/DEVELOPER_LICENSING.md). No new license grant/trust approval is implied by copying this example.
+Tema Market veya yerel ana uygulama entegrasyonu üzerinden kurun; bu paket bir oyun/yerel eklenti değildir. [Tema SDK kılavuzuna](../README.md), [tema biçimine](../../docs/THEMING.md) ve [geliştirici lisanslamasına](../../docs/DEVELOPER_LICENSING.md) bakın. Bu örneği kopyalamak yeni bir lisans hakkı veya güven onayı sağlamaz.
