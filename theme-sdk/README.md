@@ -11,7 +11,7 @@ build_theme.sh/.bat sarmalayıcıları isteğe bağlı Qt 6 rcc yolunu kabul ede
 
 RCC, `/theme/theme.json` ve isteğe bağlı `/theme/assets/...` yollarını içermelidir. `/theme` qresource önekiyle theme.json/assets/... takma adlarını veya theme/theme.json takma adlarını üreten `/` önekiyle bu düzen sağlanabilir. Tüm varlıkları ekleyin. QML/JS/yerel ikili dosyalar tema değildir. Biçim belgeleri: [THEMING](../docs/THEMING.md); içerik oluşturma şeması: [theme-manifest](../schemas/theme-manifest.schema.json).
 
-Tema Market, katalog paketlerini zaten ana uygulamanın ThemeRuntime bileşeni üzerinden kurar. Yerel entegrasyon `ThemeRuntime.installThemeRcc(path, sha256)`, `applyTheme(id)`, `removeTheme(id)` kullanabilir; bu SDK özel bir yerel içe aktarma düğüdüğünü vaat etmez. Harici bir oyun, kapsamı belirlenmiş GameTheme/ThemeRuntime arayüzü alır ve tema kuramaz/kaldıramaz.
+Tema Market, katalog paketlerini zaten ana uygulamanın ThemeRuntime bileşeni üzerinden kurar. Yerel entegrasyon `ThemeRuntime.installThemeRcc(path, sha256)`, `applyTheme(id)`, `removeTheme(id)` kullanabilir; bu SDK özel bir yerel içe aktarma düğmesini vaat etmez. Harici bir oyun, kapsamı belirlenmiş GameTheme/ThemeRuntime arayüzü alır ve tema kuramaz/kaldıramaz.
 
 Benzersiz id/name/version, `theme_api_version:1` ve `tokens:{}` kullanın; takma adlar/yüzeyler isteğe bağlıdır. Göreli varlıklar sahibi olan RCC'ye göre çözülür; iç içe kısmi yüzeyler varsayılanları devralır. Korunan metric.unit/ratio/data ilkellerini veya oynanış kurallarını geçersiz kılmayın. Değiştirme öncesinde döngüler/türler/sürümler denetlenir. Yazı tipleri veri olarak kullanılabilir; ancak otomatik yazı tipi kaydı gelecekteki bir çalışmadır.
 
