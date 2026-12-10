@@ -1,25 +1,25 @@
-# Mod SDK — rcc-v1 / host API 0.7 / app 0.7.3
+# Mod SDK — rcc-v1 / ana uygulama API'si 0.7 / uygulama 0.7.3
 
-Start with [Quickstart](../docs/sdk/QUICKSTART.md), [API index](../docs/sdk/OVERVIEW.md) and [generated signatures](../docs/sdk/API_REFERENCE.md).
+[Hızlı başlangıç](../docs/sdk/QUICKSTART.md), [API dizini](../docs/sdk/OVERVIEW.md) ve [oluşturulmuş imzalar](../docs/sdk/API_REFERENCE.md) ile başlayın.
 
-- ExampleHelloMod 1.1.0 preserves legacy API/manifest behavior, including Audio calls.
-- ExampleModernMod 1.1.0 targets API 0.7 / minimum app 0.7.3. It demonstrates lifecycle migration/save, keyboard/touch parity, host audio, optional haptics, local stats/achievements, live theme/language and scrollable short-screen layout.
+- ExampleHelloMod 1.1.0, Audio çağrıları dâhil eski API/manifest davranışını korur.
+- ExampleModernMod 1.1.0, API 0.7 / asgari uygulama 0.7.3 sürümünü hedefler. Yaşam döngüsü geçişini/kaydetmeyi, klavye/dokunma eşitliğini, ana uygulama sesini, isteğe bağlı dokunsal geri bildirimi, yerel istatistik/başarımları, canlı tema/dil değişimini ve kısa ekranlarda kaydırılabilir düzeni gösterir.
 
 ```sh
 python3 tools/sdk/build_package.py mod-sdk/ExampleModernMod --check
 python3 tools/sdk/build_package.py mod-sdk/ExampleModernMod --rcc /path/to/Qt6/rcc --output build-sdk/example-modern.rcc
 ```
 
-Run these commands from the repository root, or pass absolute paths. Example wrappers build from any working directory into their project's build/ folder and accept the rcc executable path. See Quickstart for Windows and standalone copied-project instructions. The helper creates an RCC plus SHA-256 sidecar; it does not publish/sign/grant trust. Use Qt 6 rcc; canonical mod internal prefix is `/`, mounted by the host at `qrc:/mods/<id>/`.
+Bu komutları depo kök dizininden çalıştırın veya mutlak yollar verin. Örnek sarmalayıcılar herhangi bir çalışma dizininden kendi projelerinin build/ klasörüne derleme yapar ve rcc çalıştırılabilir dosyasının yolunu kabul eder. Yardımcı araç bir RCC ve SHA-256 yan dosyası oluşturur; yayımlama/imzalama/güven yetkisi vermez. Qt 6 rcc kullanın; kanonik mod iç öneki `/` şeklindedir ve ana uygulama tarafından `qrc:/mods/<id>/` konumuna bağlanır.
 
-Every resource must appear in mod.qrc, including referenced icon, license and locale files. External games use Qt Quick and context services; they do not import the private LeoMiniGames module. Existing v0.5/v0.6 RCCs need no repacking just to run on 0.7.3. Manifest schema: [plugin-manifest](../schemas/plugin-manifest.schema.json).
+Başvurulan simge, lisans ve yerel ayar dosyaları dâhil her kaynak `mod.qrc` içinde bulunmalıdır. Harici oyunlar Qt Quick ve bağlam hizmetlerini kullanır; özel LeoMiniGames modülünü içe aktarmaz. Mevcut v0.5/v0.6 RCC dosyalarının 0.7.3 üzerinde çalışması için yeniden paketlenmesi gerekmez. Manifest şeması: [plugin-manifest](../schemas/plugin-manifest.schema.json).
 
-With BUILD_TESTING=ON the main build compiles the examples and `ctest --test-dir build -R sdk_examples --output-on-failure` runs them offline in the real external engine. Manual Developer Lab import requires backend key verification and remains network-disabled. Physical device/codec/touch QA is still separate.
+BUILD_TESTING=ON olduğunda ana derleme örnekleri derler ve `ctest --test-dir build -R sdk_examples --output-on-failure` bunları gerçek harici motorda çevrimdışı çalıştırır. Geliştirici Laboratuvarı'na elle içe aktarma, arka uç anahtar doğrulaması gerektirir ve ağ erişimi kapalı kalır. Fiziksel cihaz/codec/dokunma QA çalışmaları ayrıdır.
 
-## Licensing
+## Lisanslama
 
-Package licensing is separate from developer trust/capability. The LeoMiniGames host/core is source-available under `LicenseRef-LMG-SAPEL-1.0`; this does not automatically license independent Publisher Package code.
+Paket lisansı, geliştirici güveninden/yeteneklerinden ayrıdır. LeoMiniGames ana uygulaması/çekirdeği `LicenseRef-LMG-SAPEL-1.0` kapsamında kaynak kodu erişilebilir olarak sunulur; bu durum bağımsız Yayıncı Paketi koduna otomatik olarak lisans vermez.
 
-Files explicitly carrying `LicenseRef-YoungLion-LMG-SDK-1.0` may be used under the dedicated SDK terms in `../licenses/YOUNGLION_LMG_SDK_LICENSE_1.0.txt`. Eligible proprietary Publisher Packages may use `LicenseRef-YoungLion-Publisher-Package-1.0` (`../licenses/YOUNGLION_PACKAGE_LICENSE_1.0.txt`) or another package license accepted by Platform policy.
+Açıkça `LicenseRef-YoungLion-LMG-SDK-1.0` taşıyan dosyalar, `../licenses/YOUNGLION_LMG_SDK_LICENSE_1.0.txt` içindeki özel SDK koşulları altında kullanılabilir. Uygun özel Yayıncı Paketleri `LicenseRef-YoungLion-Publisher-Package-1.0` (`../licenses/YOUNGLION_PACKAGE_LICENSE_1.0.txt`) veya Platform politikası tarafından kabul edilen başka bir paket lisansını kullanabilir.
 
-Publishing through YoungLion is governed separately by `../docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md`. Native/L3 access additionally requires `../docs/NATIVE_L3_PUBLISHER_ADDENDUM_1.0.md`; a manifest or copyright license cannot self-grant Official/Verified/Native status.
+YoungLion üzerinden yayımlama, ayrıca `../docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md` tarafından düzenlenir. Native/L3 erişimi ek olarak `../docs/NATIVE_L3_PUBLISHER_ADDENDUM_1.0.md` gerektirir; bir manifest veya telif hakkı lisansı kendi kendine Resmî/Doğrulanmış/Native durumu veremez.
