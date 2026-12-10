@@ -2,260 +2,259 @@
 
 [![CI](https://github.com/YoungLionOrganization/LeoMiniGames/actions/workflows/ci.yml/badge.svg)](https://github.com/YoungLionOrganization/LeoMiniGames/actions/workflows/ci.yml)
 [![Qt](https://img.shields.io/badge/Qt-6.8%2B-41CD52?logo=qt&logoColor=white)](https://www.qt.io/)
-[![License](https://img.shields.io/badge/license-Source--Available%20SAPEL--1.0-orange)](LICENSE)
-[![Version](https://img.shields.io/badge/development-0.7.5-B8860B)](RELEASES.md)
-[![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20macOS-informational)](#platform-and-architecture-matrix)
+[![Lisans](https://img.shields.io/badge/license-Source--Available%20SAPEL--1.0-orange)](LICENSE)
+[![Sürüm](https://img.shields.io/badge/development-0.7.5-B8860B)](RELEASES.md)
+[![Platformlar](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20macOS-informational)](#platform-ve-mimari-matrisi)
 
-**LeoMiniGames** is a modular, cross-platform Qt 6 / Qt Quick mini-game launcher, runtime and content ecosystem. Games, mods and themes are designed to remain as independent from the host application as practical while reusing a common service layer for theme, save, localization, audio, haptics, input, lifecycle, statistics, achievements, package management and developer tooling.
+**LeoMiniGames**, Qt 6 / Qt Quick ile geliştirilmiş modüler, çok platformlu bir mini oyun başlatıcısı, çalışma ortamı ve içerik ekosistemidir. Oyunlar, modlar ve temalar; tema, kayıt, yerelleştirme, ses, dokunsal geri bildirim, giriş, yaşam döngüsü, istatistik, başarımlar, paket yönetimi ve geliştirici araçları için ortak bir hizmet katmanını kullanırken ana uygulamadan mümkün olduğunca bağımsız kalacak şekilde tasarlanmıştır.
 
-**Latest release: [v0.7.4](https://github.com/YoungLionOrganization/LeoMiniGames/releases/tag/v0.7.4).** It fixes update checks and input callbacks that could discard newer state, verifies mod downloads against the catalog, and keeps installation choices visible. See the [release guide](RELEASES.md#v074--published-31-october-2026) for package coverage and later development changes.
+**En son sürüm: [v0.7.4](https://github.com/YoungLionOrganization/LeoMiniGames/releases/tag/v0.7.4).** Bu sürüm, güncelleme denetimlerini ve daha yeni durumu silebilen giriş geri çağrılarını düzeltir, mod indirmelerini katalogla karşılaştırarak doğrular ve kurulum seçeneklerini görünür tutar. Paket kapsamı ve sonraki geliştirme değişiklikleri için [sürüm kılavuzuna](RELEASES.md#v074--published-31-october-2026) bakın.
 
-**v0.7.3** repairs Android TLS dependencies, packages Windows runtimes and improves save recovery, session teardown and package installation. It keeps the v0.7.0 compatibility/security contract: supported v0.5/v0.6 RCC games continue to run through compatibility adapters rather than being rejected merely because they predate the current API negotiation model.
+**v0.7.3**, Android TLS bağımlılıklarını düzeltir, Windows çalışma zamanı bileşenlerini paketler ve kayıt kurtarma, oturum sonlandırma ve paket kurulumunu iyileştirir. v0.7.0 uyumluluk/güvenlik sözleşmesini korur: desteklenen v0.5/v0.6 RCC oyunları, mevcut API uzlaşma modelinden önce yayımlanmış oldukları gerekçesiyle reddedilmek yerine uyumluluk bağdaştırıcıları üzerinden çalışmaya devam eder.
 
-> **Project rule:** reliability and backward compatibility take priority over forcing old content to migrate. New security boundaries are introduced through scoped adapters, validation and trust provenance rather than by deleting legacy public APIs.
+> **Proje kuralı:** Güvenilirlik ve geriye dönük uyumluluk, eski içeriği zorla taşımaktan önce gelir. Yeni güvenlik sınırları, eski genel API'leri silerek değil; kapsamı belirlenmiş bağdaştırıcılar, doğrulama ve güven kaynağı bilgisi üzerinden sunulur.
 
-## Contents
+## İçindekiler
 
-- [Install and documentation](#install-and-documentation)
-- [v0.7.3 changes](#v073-changes)
-- [v0.7.2 highlights](#v072-highlights)
-- [v0.7.0 compatibility baseline](#v070-compatibility-baseline)
-- [Built-in games](#built-in-games)
-- [Architecture](#architecture)
-- [Runtime/content types](#runtime-and-content-types)
-- [Platform and architecture matrix](#platform-and-architecture-matrix)
-- [Backward compatibility](#backward-compatibility)
-- [Host service API](#host-service-api)
-- [RCC package contract](#rcc-package-contract)
-- [Developer Mode and Developer Lab](#developer-mode-and-developer-lab)
-- [Publisher trust](#publisher-trust-model)
-- [Theme system](#theme-system)
-- [Localization](#localization)
-- [Save/lifecycle](#save-and-lifecycle)
-- [Audio/haptics/input](#audio-haptics-and-input)
-- [Security](#security-model)
-- [Building](#building)
-- [Release artifacts](#release-artifacts)
+- [Kurulum ve belgeler](#kurulum-ve-belgeler)
+- [v0.7.3 değişiklikleri](#v073-degisiklikleri)
+- [v0.7.2 öne çıkanlar](#v072-one-cikanlar)
+- [v0.7.0 uyumluluk temeli](#v070-uyumluluk-temeli)
+- [Yerleşik oyunlar](#yerlesik-oyunlar)
+- [Mimari](#mimari)
+- [Çalışma zamanı ve içerik türleri](#calisma-zamani-ve-icerik-turleri)
+- [Platform ve mimari matrisi](#platform-ve-mimari-matrisi)
+- [Geriye dönük uyumluluk](#geriye-donuk-uyumluluk)
+- [Ana uygulama hizmet API'si](#ana-uygulama-hizmet-apisi)
+- [RCC paket sözleşmesi](#rcc-paket-sozlesmesi)
+- [Geliştirici Modu ve Geliştirici Laboratuvarı](#gelistirici-modu-ve-gelistirici-laboratuvari)
+- [Yayıncı güven modeli](#yayinci-guven-modeli)
+- [Tema sistemi](#tema-sistemi)
+- [Yerelleştirme](#yerellestirme)
+- [Kayıt ve yaşam döngüsü](#kayit-ve-yasam-dongusu)
+- [Ses, dokunsal geri bildirim ve giriş](#ses-dokunsal-geri-bildirim-ve-giris)
+- [Güvenlik modeli](#guvenlik-modeli)
+- [Derleme](#derleme)
+- [Sürüm paketleri](#surum-paketleri)
 - [GitHub Actions](#github-actions)
-- [Android signing](#android-signing-in-github-actions)
-- [Source-available distribution](#source-available-distribution)
-- [Validation and QA](#validation-and-qa)
-- [Repository layout](#repository-layout)
-- [Contributing and licensing](#contributing-and-licensing)
+- [GitHub Actions üzerinde Android imzalama](#github-actions-uzerinde-android-imzalama)
+- [Kaynak kodu erişilebilir dağıtım](#kaynak-kodu-erisilebilir-dagitim)
+- [Doğrulama ve kalite güvencesi](#dogrulama-ve-kalite-guvencesi)
+- [Depo yapısı](#depo-yapisi)
+- [Katkıda bulunma ve lisanslama](#katkida-bulunma-ve-lisanslama)
 
-## v0.7.3 changes
+## v0.7.3 değişiklikleri
 
-The source implements atomic save/session/package fixes, all six builtin state snapshots, Android OpenSSL/plugin discovery and package checks, and a shared effect/media audio fallback for modern/legacy APIs. Themes now resolve relative assets and inherit partial surface fields. The updated [SDK](docs/sdk/OVERVIEW.md) includes API 0.7 examples, a minimal distinct theme, a native ABI compile example, a common RCC builder and a header-generated reference checked in CI.
+Kaynak kodu; atomik kayıt/oturum/paket düzeltmelerini, yerleşik altı oyunun durum anlık görüntülerini, Android OpenSSL/eklenti keşfini ve paket denetimlerini, ayrıca modern/eski API'ler için ortak efekt/medya ses geri dönüşünü uygular. Temalar artık göreli varlık yollarını çözümler ve kısmi yüzey alanı alanlarını devralır. Güncellenen [SDK](docs/sdk/OVERVIEW.md), API 0.7 örneklerini, farklı bir asgari temayı, yerel ABI derleme örneğini, ortak RCC oluşturucusunu ve CI içinde denetlenen başlık dosyasından üretilmiş bir başvuru kaynağını içerir.
 
-Publication uses verified GitHub build/package tests and explicitly discloses physical-device coverage gaps. Optional manual QA must match the exact candidate and package digests; local/offscreen tests do not prove physical-device results. Source implementation records are in [docs/releases](docs/releases/V073_IMPLEMENTATION.md).
+Yayımlama sürecinde doğrulanmış GitHub derleme/paket testleri kullanılır ve fiziksel cihaz kapsamındaki boşluklar açıkça belirtilir. İsteğe bağlı elle QA, tam olarak aynı sürüm adayına ve paket özetlerine karşılık gelmelidir; yerel/ekran dışı testler fiziksel cihaz sonuçlarını kanıtlamaz. Kaynak kodu uygulama kayıtları [docs/releases](docs/releases/V073_IMPLEMENTATION.md) altındadır.
 
-## Install and documentation
+## Kurulum ve belgeler
 
-Download a published package from [Releases](https://github.com/YoungLionOrganization/LeoMiniGames/releases). Windows Setup/ZIP, Linux native/portable/Flatpak, Android APK and macOS packages have separate architecture choices.
+Yayımlanmış bir paketi [Releases](https://github.com/YoungLionOrganization/LeoMiniGames/releases) sayfasından indirin. Windows Setup/ZIP, Linux yerel/taşınabilir/Flatpak, Android APK ve macOS paketlerinin ayrı mimari seçenekleri vardır.
 
-**[Installation guide](docs/INSTALLATION.md)** covers installation, upgrades, removal and save preservation. **[Documentation index](docs/README.md)** links user, build and SDK guides.
+**[Kurulum kılavuzu](docs/INSTALLATION.md)** kurulum, yükseltme, kaldırma ve kayıtların korunmasını açıklar. **[Belge dizini](docs/README.md)** kullanıcı, derleme ve SDK kılavuzlarına bağlantılar sunar.
 
-Arch builds include a native `.pkg.tar.zst` and x86_64 Flatpak bundle. Flatpak also has an aarch64 build; Debian DEB, Fedora RPM, AppImage, portable tar.gz and the user-level `Setup.run` are included in the Linux matrix. See [Linux package choices](docs/LINUX_PACKAGES.md). No AUR/Flathub store publication is claimed.
+Arch derlemeleri yerel bir `.pkg.tar.zst` paketi ve x86_64 Flatpak paketi içerir. Flatpak için ayrıca aarch64 derlemesi de vardır; Debian DEB, Fedora RPM, AppImage, taşınabilir tar.gz ve kullanıcı düzeyindeki `Setup.run` da Linux matrisine dâhildir. [Linux paket seçeneklerine](docs/LINUX_PACKAGES.md) bakın. AUR/Flathub mağazalarında yayımlandığı iddia edilmez.
 
-The primary release kit remains Qt 6.10.2. A separate [Qt 6.12 compatibility workflow](.github/workflows/qt-next.yml) builds and tests on GitHub runners. [HarmonyOS preparation](docs/roadmap/HARMONYOS.md) is tracked for a later patch; v0.7.4 does not contain a HarmonyOS package.
+Birincil sürüm paketi Qt 6.10.2 kullanmaya devam eder. Ayrı bir [Qt 6.12 uyumluluk iş akışı](.github/workflows/qt-next.yml), GitHub çalıştırıcıları üzerinde derleme ve test yapar. [HarmonyOS hazırlıkları](docs/roadmap/HARMONYOS.md) daha sonraki bir yama sürümü için takip edilmektedir; v0.7.4 bir HarmonyOS paketi içermez.
 
-## v0.7.2 highlights
+## v0.7.2 öne çıkanlar
 
-Windows Setup sends an existing installation's Update, Modify and Uninstall actions to its Maintenance Tool before the occupied-directory check; its required component and installation summary are shown. Developer Lab credential storage is opt-in and uses the system keychain. Save-slot creation avoids overwrites, network responses have size and time limits, and Android release packaging checks signing and native libraries. See [v0.7.2 release notes](release/notes/v0.7.2.md) and [release validation](V072_VALIDATION.md).
+Windows Setup, dolu hedef dizin denetiminden önce mevcut bir kurulumun Güncelle, Değiştir ve Kaldır işlemlerini Bakım Aracı'na yönlendirir; gerekli bileşen ve kurulum özeti gösterilir. Geliştirici Laboratuvarı kimlik bilgilerinin saklanması isteğe bağlıdır ve sistem anahtar zincirini kullanır. Kayıt yuvası oluşturma işlemi üzerine yazmayı önler, ağ yanıtlarına boyut ve süre sınırları uygulanır ve Android sürüm paketlemesi imzalama ile yerel kitaplıkları denetler. [v0.7.2 sürüm notlarına](release/notes/v0.7.2.md) ve [sürüm doğrulamasına](V072_VALIDATION.md) bakın.
 
-The `updates` branch carries **Windows QtIFW Maintenance Tool payloads only**. Linux, macOS, Android and portable Windows builds use the in-app backend update check to open a package download or release page; they do not perform QtIFW in-place updates. See [update delivery](docs/UPDATES.md).
+`updates` dalı yalnızca **Windows QtIFW Bakım Aracı paketlerini** taşır. Linux, macOS, Android ve taşınabilir Windows derlemeleri, QtIFW yerinde güncellemesi yapmaz; uygulama içi arka uç güncelleme denetimini kullanarak paket indirme sayfasını veya sürüm sayfasını açar. [Güncelleme dağıtımına](docs/UPDATES.md) bakın.
 
-### Release engineering
+### Sürüm mühendisliği
 
-- `Build Release Artifacts` builds the complete cross-platform artifact set for the exact current `main` commit.
-- A validated `release-assets` aggregation step creates the public GitHub Release payload from an explicit allowlist.
-- `Publish Release` is manual-only and has separate `validate` and `publish` modes. Publish mode requires exact-SHA successful CI/build runs, an authorized publisher, no existing tag/release, and the protected `release` Environment.
-- Publication is transactional: create draft → upload and verify the exact asset set → publish the QtIFW update repository → make the GitHub Release public.
+- `Build Release Artifacts`, mevcut `main` commit'inin tam kaynak kodu için tüm platformların sürüm paketlerini derler.
+- Doğrulanmış bir `release-assets` birleştirme adımı, açıkça izin verilen dosya listesinden herkese açık GitHub Release içeriğini oluşturur.
+- `Publish Release` yalnızca elle çalıştırılır ve ayrı `validate` ile `publish` kiplerine sahiptir. Yayımlama kipi; tam SHA için başarılı CI/derleme çalıştırmaları, yetkili bir yayıncı, mevcut olmayan bir etiket/sürüm ve korumalı `release` Environment gerektirir.
+- Yayımlama işlemi işlemsel olarak yürütülür: taslak oluştur → tam dosya kümesini yükle ve doğrula → QtIFW güncelleme deposunu yayımla → GitHub Release'i herkese açık yap.
 
-### Installer and application updates
+### Kurulum aracı ve uygulama güncellemeleri
 
-- Windows QtIFW packages use `LeoMiniGamesMaintenance` for update, repair/modify and uninstall operations.
-- Installed Windows builds use the QtIFW repository published to the `updates` branch; portable/other builds use the backend update gateway to find release downloads.
-- Stable and Preview channels are SemVer-aware, including `alpha`, `beta` and `rc` prereleases.
-- Update metadata is HTTPS-only, bounded and restricted to the LeoMiniGames backend host.
+- Windows QtIFW paketleri güncelleme, onarma/değiştirme ve kaldırma işlemleri için `LeoMiniGamesMaintenance` kullanır.
+- Kurulu Windows derlemeleri `updates` dalında yayımlanan QtIFW deposunu kullanır; taşınabilir ve diğer derlemeler sürüm indirmelerini bulmak için arka uç güncelleme ağ geçidini kullanır.
+- Stable ve Preview kanalları `alpha`, `beta` ve `rc` ön sürümleri dâhil SemVer kurallarını dikkate alır.
+- Güncelleme üstverileri yalnızca HTTPS kullanır; boyutla sınırlandırılmıştır ve LeoMiniGames arka uç ana makinesiyle kısıtlanmıştır.
 
-### Compatibility
+### Uyumluluk
 
-- No new game/mod API is required by v0.7.1.
-- v0.5/v0.6/v0.7 RCC compatibility remains part of the release contract.
-- Save Transfer / portable `.lmgsave` work remains intentionally deferred to the v0.8.0 line.
+- v0.7.1 tarafından yeni bir oyun/mod API'si zorunlu kılınmaz.
+- v0.5/v0.6/v0.7 RCC uyumluluğu sürüm sözleşmesinin parçası olmaya devam eder.
+- Kayıt Aktarımı / taşınabilir `.lmgsave` çalışması bilinçli olarak v0.8.0 serisine ertelenmiştir.
 
-## v0.7.0 compatibility baseline
+## v0.7.0 uyumluluk temeli
 
-### Runtime and compatibility
+### Çalışma zamanı ve uyumluluk
 
-- API version negotiation and capability discovery for modern packages.
-- Missing `api_version` remains a valid legacy package signal.
-- Canonical RCC layout (`prefix /`, host mount `/mods/<id>`) plus contained support for historical `/mods/<id>` RCC prefixes.
-- Legacy context/service names remain available through game-scoped adapters.
-- Existing settings may migrate on read into namespaced storage without rewriting gameplay/save formats.
-- Native/L3 requests from local manifests never grant authority by themselves.
+- Modern paketler için API sürümü uzlaşması ve yetenek keşfi.
+- `api_version` alanının bulunmaması geçerli bir eski paket göstergesi olmaya devam eder.
+- Kanonik RCC düzeni (`prefix /`, ana makine bağlama yolu `/mods/<id>`) ve geçmişte kullanılan `/mods/<id>` RCC önekleri için sınırları korunan destek.
+- Eski bağlam/hizmet adları, oyuna özel bağdaştırıcılar üzerinden kullanılabilir durumda kalır.
+- Mevcut ayarlar, oynanış/kayıt biçimleri yeniden yazılmadan okuma sırasında ad alanlı depolamaya taşınabilir.
+- Yerel manifest dosyalarındaki Native/L3 istekleri tek başına yetki vermez.
 
-### Reliability
+### Güvenilirlik
 
-- Forced lifecycle saves on background/close paths.
-- Lazy and bounded audio resources.
-- Package install/update/uninstall model mutation races hardened.
-- Empty game-state/statistics path handling hardened.
-- Built-in card suits rendered without depending on Unicode card glyph font coverage.
-- Cross-platform package scripts validate that expected artifacts actually exist.
+- Arka plana geçiş/kapanış yollarında zorunlu yaşam döngüsü kayıtları.
+- Tembel ve sınırlandırılmış ses kaynakları.
+- Paket kurma/güncelleme/kaldırma modelindeki değişiklik yarışlarına karşı güçlendirme.
+- Boş oyun durumu/istatistik yolu işlemlerinin sağlamlaştırılması.
+- Yerleşik kart takımlarının Unicode kart gliflerinin yazı tipi kapsamına bağlı olmadan görüntülenmesi.
+- Platformlar arası paket betiklerinin beklenen dosyaların gerçekten mevcut olduğunu doğrulaması.
 
-### Developer ecosystem
+### Geliştirici ekosistemi
 
-- Developer Lab for local RCC validation and session-only test mounts.
-- Diagnostics export with file/line/severity information.
-- Device profile previews and package capability inspection.
-- Expanded SDK documentation in `docs/sdk/`.
-- Compatibility fixtures and CTest integration for real RCC mount tests when Qt is present.
+- Yerel RCC doğrulaması ve yalnızca oturum süresince kullanılan test bağlamaları için Geliştirici Laboratuvarı.
+- Dosya/satır/önem derecesi bilgileriyle tanılama dışa aktarımı.
+- Cihaz profili önizlemeleri ve paket yeteneği incelemesi.
+- `docs/sdk/` altında genişletilmiş SDK belgeleri.
+- Qt mevcut olduğunda gerçek RCC bağlama testleri için uyumluluk fikstürleri ve CTest entegrasyonu.
 
-### Security
+### Güvenlik
 
-- External QML runs in a separate engine and receives scoped service facades.
-- Custom catalogs cannot mint YoungLion Official/Verified/Native-L3 trust.
-- RCC namespace, entry path, size and identity validation before mount.
-- Game-scoped Settings/Audio/Logger facades prevent legacy convenience APIs from becoming unrestricted host access.
-- Native plugin loading is review/hash gated and disabled on mobile where appropriate.
+- Harici QML ayrı bir motor üzerinde çalışır ve kapsamı belirlenmiş hizmet arayüzleri alır.
+- Özel kataloglar YoungLion Official/Verified/Native-L3 güven düzeyini oluşturamaz.
+- Bağlama öncesinde RCC ad alanı, giriş yolu, boyut ve kimlik doğrulaması yapılır.
+- Oyuna özel Settings/Audio/Logger arayüzleri, eski kolaylık API'lerinin sınırsız ana makine erişimine dönüşmesini önler.
+- Yerel eklenti yüklemesi inceleme/özet denetimine bağlıdır ve uygun durumlarda mobil cihazlarda devre dışıdır.
 
-## Built-in games
+## Yerleşik oyunlar
 
-| Game | Type | Core interaction | Persistence |
-| --- | --- | --- | --- |
-| XOX | Board | Mouse/touch | Board, turn and statistics |
-| Blackjack | Card | Mouse/touch | Deck, hands and statistics |
-| Minesweeper | Puzzle | Mouse/touch/flag | Mine map, flags, active time and statistics |
-| 2048 | Puzzle | Keyboard/swipe | Board, score and moves |
-| Memory Match | Puzzle | Mouse/touch | Card layout, selected card, active time and statistics |
-| Reaction Tap | Reflex | Mouse/touch | Results and statistics; active timing rounds restart |
+| Oyun | Tür | Temel etkileşim | Kalıcılık |
+|---|---|---|---|
+| XOX | Tahta | Fare/dokunma | Tahta, sıra ve istatistikler |
+| Blackjack | Kart | Fare/dokunma | Deste, eller ve istatistikler |
+| Minesweeper | Bulmaca | Fare/dokunma/bayrak | Mayın haritası, bayraklar, etkin süre ve istatistikler |
+| 2048 | Bulmaca | Klavye/kaydırma | Tahta, puan ve hamleler |
+| Memory Match | Bulmaca | Fare/dokunma | Kart düzeni, seçili kart, etkin süre ve istatistikler |
+| Reaction Tap | Refleks | Fare/dokunma | Sonuçlar ve istatistikler; etkin zamanlama turları yeniden başlar |
 
-Built-ins are compiled Qt plugins. Market/downloaded games are normally RCC/QML packages and use the external runtime rather than being promoted to native plugins.
+Yerleşik oyunlar derlenmiş Qt eklentileridir. Mağazadan/indirilmiş oyunlar normalde RCC/QML paketleridir ve yerel eklentilere dönüştürülmek yerine harici çalışma ortamını kullanır.
 
-## Architecture
+## Mimari
 
 ```text
-                           LeoMiniGames Shell
+                           LeoMiniGames Kabuğu
                                   |
              +--------------------+--------------------+
              |                    |                    |
-       Built-in plugins      Installed RCC       Developer RCC
-             |                    |                session-only
-             |              validated mount            |
+       Yerleşik eklentiler   Kurulu RCC          Geliştirici RCC
+             |                    |                yalnızca oturum
+             |              doğrulanmış bağlama        |
              +--------------------+--------------------+
                                   |
-                         Game Host / Runtime
+                      Oyun Ana Makinesi / Çalışma Zamanı
                                   |
     +----------------------------------------------------------------+
-    | Theme | I18n | Save | Audio | Haptics | Input | Lifecycle      |
-    | Stats | Achievements | Events | Random | Resources | Diagnostics|
+    | Tema | I18n | Kayıt | Ses | Dokunsal | Giriş | Yaşam döngüsü  |
+    | İstatistik | Başarımlar | Olaylar | Rastgele | Kaynaklar | Tanılama |
     +----------------------------------------------------------------+
                                   |
-                         game-scoped facades
+                         Oyuna özel arayüzler
                                   |
-                         External QQmlEngine
+                         Harici QQmlEngine
 ```
 
-The main application owns package installation, trusted publisher metadata, filesystem locations and global settings. External game QML does not receive those mutable internals directly.
+Ana uygulama paket kurulumunu, güvenilir yayıncı üstverilerini, dosya sistemi konumlarını ve genel ayarları yönetir. Harici oyun QML'i bu değiştirilebilir dahili yapılara doğrudan erişmez.
 
-## Runtime and content types
+## Çalışma zamanı ve içerik türleri
 
-| Content | Typical format | Runtime trust | Notes |
-| --- | --- | --- | --- |
-| Built-in game | C++/Qt plugin | Host-shipped | Compiled with app |
-| RCC game/mod | `.rcc` | Sandboxed/scoped | Preferred downloadable format |
-| Theme | theme package/RCC | Data-driven | Host applies theme tokens |
-| Developer RCC | local `.rcc` | Session-only | No native/L3 escalation |
-| Native/L3 | reviewed native module | Explicit server/local trust | Higher-risk, separately authorized |
+| İçerik | Tipik biçim | Çalışma zamanı güveni | Notlar |
+|---|---|---|---|
+| Yerleşik oyun | C++/Qt eklentisi | Ana uygulamayla birlikte gelir | Uygulamayla derlenir |
+| RCC oyunu/modu | `.rcc` | Korumalı alan/kapsam sınırlı | İndirilmesi önerilen biçim |
+| Tema | Tema paketi/RCC | Veriye dayalı | Ana uygulama tema belirteçlerini uygular |
+| Geliştirici RCC | Yerel `.rcc` | Yalnızca oturum süresince | Native/L3 yetki yükseltmesi yok |
+| Native/L3 | İncelenmiş yerel modül | Açık sunucu/yerel güveni | Daha yüksek riskli, ayrıca yetkilendirilir |
 
-## Platform and architecture matrix
+## Platform ve mimari matrisi
 
-The application target set remains Windows, Linux, Android, iOS and macOS. GitHub CI deliberately tests more OS/toolchain/CPU combinations than the minimum release set.
+Uygulamanın hedef platformları Windows, Linux, Android, iOS ve macOS olmaya devam eder. GitHub CI, asgari sürüm kümesinden bilerek daha fazla işletim sistemi/araç zinciri/CPU birleşimini test eder.
 
-| Platform | Architecture/toolchain | CI role | Release artifact |
-| --- | --- | --- | --- |
-| Windows | x86_64 baseline / MSVC 2022 | build + CTest | portable ZIP + QtIFW EXE |
-| Windows | x86_64 AVX2 / MSVC 2022 | release build + CTest | optimized portable ZIP + QtIFW EXE |
-| Windows | x86_64 / LLVM-MinGW | build + CTest | compatibility lane |
-| Windows | ARM64 / MSVC cross-build | build | portable ZIP + QtIFW EXE |
-| Linux | Ubuntu 22.04 x86_64 | build + CTest | compatibility lane |
-| Linux | Ubuntu 24.04 x86_64 | build + CTest | tar.gz + AppImage |
-| Linux | Ubuntu 24.04 ARM64 | build + CTest | tar.gz + AppImage |
-| Linux | Debian 13 x86_64 / ARM64 | build, CTest, install/reinstall/uninstall + Xvfb launch | DEB + native tar.gz |
-| Linux | Fedora 43 x86_64 / ARM64 | build, CTest, install/reinstall/uninstall + Xvfb launch | RPM + native tar.gz |
-| Linux | Arch x86_64 | build, CTest, install/reinstall/uninstall + Xvfb launch | pkg.tar.zst + native tar.gz |
-| Linux | KDE Flatpak x86_64 / aarch64 | sandbox build, install/reinstall/uninstall + Xvfb launch | flatpak bundle |
-| macOS | Apple Silicon arm64 | build + CTest | ZIP + DMG |
-| macOS | Intel x86_64 | build + CTest | ZIP + DMG |
-| Android | arm64-v8a | APK build | signed APK + AAB lane |
-| Android | armeabi-v7a | APK build | signed APK |
-| Android | x86_64 | APK build | signed APK |
-| Android | x86 | APK build | signed APK |
-| iOS device | arm64 | unsigned build | test ZIP |
-| iOS Simulator | x86_64 | unsigned build | test ZIP |
+| Platform | Mimari/araç zinciri | CI rolü | Sürüm paketi |
+|---|---|---|---|
+| Windows | x86_64 temel / MSVC 2022 | derleme + CTest | taşınabilir ZIP + QtIFW EXE |
+| Windows | x86_64 AVX2 / MSVC 2022 | sürüm derlemesi + CTest | optimize taşınabilir ZIP + QtIFW EXE |
+| Windows | x86_64 / LLVM-MinGW | derleme + CTest | uyumluluk hattı |
+| Windows | ARM64 / MSVC çapraz derleme | derleme | taşınabilir ZIP + QtIFW EXE |
+| Linux | Ubuntu 22.04 x86_64 | derleme + CTest | uyumluluk hattı |
+| Linux | Ubuntu 24.04 x86_64 | derleme + CTest | tar.gz + AppImage |
+| Linux | Ubuntu 24.04 ARM64 | derleme + CTest | tar.gz + AppImage |
+| Linux | Debian 13 x86_64 / ARM64 | derleme, CTest, kurulum/yeniden kurulum/kaldırma + Xvfb başlatma | DEB + yerel tar.gz |
+| Linux | Fedora 43 x86_64 / ARM64 | derleme, CTest, kurulum/yeniden kurulum/kaldırma + Xvfb başlatma | RPM + yerel tar.gz |
+| Linux | Arch x86_64 | derleme, CTest, kurulum/yeniden kurulum/kaldırma + Xvfb başlatma | pkg.tar.zst + yerel tar.gz |
+| Linux | KDE Flatpak x86_64 / aarch64 | korumalı alan derlemesi, kurulum/yeniden kurulum/kaldırma + Xvfb başlatma | Flatpak paketi |
+| macOS | Apple Silicon arm64 | derleme + CTest | ZIP + DMG |
+| macOS | Intel x86_64 | derleme + CTest | ZIP + DMG |
+| Android | arm64-v8a | APK derlemesi | imzalı APK + AAB hattı |
+| Android | armeabi-v7a | APK derlemesi | imzalı APK |
+| Android | x86_64 | APK derlemesi | imzalı APK |
+| Android | x86 | APK derlemesi | imzalı APK |
+| iOS cihazı | arm64 | imzasız derleme | test ZIP'i |
+| iOS Simülatörü | x86_64 | imzasız derleme | test ZIP'i |
 
-A configured matrix is not the same as physical-device verification. Hardware QA is tracked separately in `GAMER_AUDIT.md` and `BUILD_MATRIX.md`.
+Yapılandırılmış bir matris, fiziksel cihaz doğrulamasıyla aynı şey değildir. Donanım QA çalışmaları ayrı olarak `GAMER_AUDIT.md` ve `BUILD_MATRIX.md` içinde takip edilir.
 
-## Backward compatibility
+## Geriye dönük uyumluluk
 
-### Package generations
+### Paket nesilleri
 
-| Generation | Identification | Runtime behavior |
-| --- | --- | --- |
-| v0.5 legacy | no modern API metadata | compatibility adapters |
-| v0.6 legacy | legacy capability/service conventions | compatibility adapters |
-| v0.7 modern | `api_version` / `required_capabilities` | negotiated capabilities |
+| Nesil | Tanımlama | Çalışma zamanı davranışı |
+|---|---|---|
+| v0.5 eski | modern API üstverisi yok | uyumluluk bağdaştırıcıları |
+| v0.6 eski | eski yetenek/hizmet kuralları | uyumluluk bağdaştırıcıları |
+| v0.7 modern | `api_version` / `required_capabilities` | uzlaştırılmış yetenekler |
 
-A package is **not** rejected simply because `api_version` is absent. Legacy generic `capabilities` are not retroactively reinterpreted as strict v0.7 requirements.
+Bir paket yalnızca `api_version` bulunmadığı için **reddedilmez**. Eski genel `capabilities` alanları geriye dönük olarak katı v0.7 gereksinimleri şeklinde yorumlanmaz.
 
-### Legacy RCC prefix
+### Eski RCC öneki
 
-New packages should use RCC internal prefix `/`. The host mounts them under `/mods/<game_id>`.
+Yeni paketler RCC iç öneki olarak `/` kullanmalıdır. Ana uygulama bunları `/mods/<game_id>` altına bağlar.
 
-Historical packages that already baked `/mods/<game_id>` into the RCC remain supported only when every resource is contained under that same namespace. A legacy package attempting to inject resources into host paths such as `/themes` or `/i18n` is rejected.
+RCC içine önceden `/mods/<game_id>` yolunu yerleştirmiş geçmiş paketler, yalnızca her kaynak aynı ad alanı içinde kaldığında desteklenmeye devam eder. `/themes` veya `/i18n` gibi ana uygulama yollarına kaynak eklemeye çalışan eski bir paket reddedilir.
 
-### Legacy services
+### Eski hizmetler
 
-Compatibility-facing names such as `Settings`, `Lang`, `Audio`, `App` and `Lifecycle` remain available. They are implemented as scoped adapters rather than raw host objects. This preserves common old calls while preventing one game from mutating another game's state or application-global security settings.
+`Settings`, `Lang`, `Audio`, `App` ve `Lifecycle` gibi uyumluluk amaçlı adlar kullanılabilir durumda kalır. Bunlar ham ana uygulama nesneleri yerine kapsamı belirlenmiş bağdaştırıcılar olarak uygulanır. Böylece yaygın eski çağrılar korunurken bir oyunun başka bir oyunun durumunu veya uygulama genelindeki güvenlik ayarlarını değiştirmesi önlenir.
 
-See [`docs/sdk/COMPATIBILITY.md`](docs/sdk/COMPATIBILITY.md) and [`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md).
+[docs/sdk/COMPATIBILITY.md](docs/sdk/COMPATIBILITY.md) ve [COMPATIBILITY_REPORT.md](COMPATIBILITY_REPORT.md) dosyalarına bakın.
 
-## Host service API
+## Ana uygulama hizmet API'si
 
-Start with the [SDK overview](docs/sdk/OVERVIEW.md), [Quickstart](docs/sdk/QUICKSTART.md) and [generated API reference](docs/sdk/API_REFERENCE.md). Mod/theme RCC examples and a compile-only native ABI example are provided. SDK build/source checks are separate from production package/device QA.
+[SDK genel bakışı](docs/sdk/OVERVIEW.md), [Hızlı başlangıç](docs/sdk/QUICKSTART.md) ve [oluşturulmuş API başvuru belgesi](docs/sdk/API_REFERENCE.md) ile başlayın. Mod/tema RCC örnekleri ve yalnızca derleme amaçlı yerel ABI örneği sağlanır. SDK derleme/kaynak denetimleri, üretim paketi/cihaz QA çalışmalarından ayrıdır.
 
+| Hizmet | Amaç | Kalıcılık/güvenlik notu |
+|---|---|---|
+| `GameTheme` | anlamsal tema belirteçleri | etkin tema ana uygulama tarafından yönetilir |
+| `GameI18n` | yerelleştirilmiş metin/geri dönüş/çoğul biçimler | normalleştirilmiş yerel ayar yolları |
+| `GameSave` | oyun durumu yuvaları | atomik/zorunlu yaşam döngüsü kaydı |
+| `GameAudio` | adlandırılmış/paketlenmiş ses | oyuna özel URL politikası |
+| `Haptics` | dokunsal geri bildirim | yetenek/başarısızlık durumlarına güvenli yaklaşım |
+| `GameInput` | mantıksal/fiziksel giriş | klavye düzenini dikkate alan WASD |
+| `GameLifecycle` | duraklat/devam et/kaydet | ana uygulama yaşam döngüsü köprüsü |
+| `GameStats` | sınırlandırılmış istatistikler | oyun başına depolama |
+| `Achievements` | başarımlar/ilerleme | oyun başına depolama |
+| `GameResources` | kaynak arama | paket ad alanını dikkate alır |
+| `GameLogger` | tanılama | harici oyunlar için kapsamı belirlenmiş arayüz |
 
-| Service | Purpose | Persistence/security note |
-| --- | --- | --- |
-| `GameTheme` | semantic theme tokens | host-owned active theme |
-| `GameI18n` | localized text/fallback/plurals | normalized locale paths |
-| `GameSave` | game state slots | atomic/forced lifecycle save |
-| `GameAudio` | named/package audio | game-scoped URL policy |
-| `Haptics` | tactile feedback | capability/failure safe |
-| `GameInput` | logical/physical input | keyboard-layout-aware WASD |
-| `GameLifecycle` | pause/resume/save | host lifecycle bridge |
-| `GameStats` | bounded statistics | per-game storage |
-| `Achievements` | achievements/progress | per-game storage |
-| `GameResources` | resource lookup | package namespace aware |
-| `GameLogger` | diagnostics | scoped facade for external games |
+Modern paketler, ana uygulamanın QObject dahili yapılarını dinamik olarak keşfetmek yerine belgelenmiş SDK arayüzünü kullanmalıdır.
 
-Modern packages should use the documented SDK surface rather than discovering host QObject internals dynamically.
+## RCC paket sözleşmesi
 
-## RCC package contract
-
-Canonical layout:
+Kanonik düzen:
 
 ```text
-RCC internal prefix: /
+RCC iç öneki: /
 manifest.json
 Main.qml
 assets/
 i18n/
 ```
 
-At runtime an `example_game` package becomes:
+Çalışma zamanında bir `example_game` paketi şu hâle gelir:
 
 ```text
 qrc:/mods/example_game/manifest.json
@@ -264,95 +263,95 @@ qrc:/mods/example_game/assets/...
 qrc:/mods/example_game/i18n/...
 ```
 
-Do **not** bake `/mods/<id>` into newly authored RCC packages. That is a backward-compatibility path, not the modern authoring contract.
+Yeni oluşturulan RCC paketlerine `/mods/<id>` yolunu **yerleştirmeyin**. Bu, modern içerik oluşturma sözleşmesi değil, geriye dönük uyumluluk yoludur.
 
-A modern manifest can declare API requirements, but publisher verification/native authority never comes from self-declared manifest flags.
+Modern bir manifest API gereksinimlerini bildirebilir; ancak yayıncı doğrulaması/yerel kod yetkisi hiçbir zaman manifestin kendi beyan ettiği işaretlerden gelmez.
 
-## Developer Mode and Developer Lab
+## Geliştirici Modu ve Geliştirici Laboratuvarı
 
-Developer Lab is intended for local package iteration without publishing every build. It can inspect package ID/version/API, entry point, capabilities, mount mode, locale/save declarations and publisher/native requests before a session mount.
+Geliştirici Laboratuvarı, her derlemeyi yayımlamadan yerel paket üzerinde yinelemeli çalışmayı sağlar. Oturum bağlaması öncesinde paket kimliğini/sürümünü/API'sini, giriş noktasını, yetenekleri, bağlama kipini, yerel ayar/kayıt bildirimlerini ve yayıncı/yerel kod isteklerini inceleyebilir.
 
-Local RCCs are copied to a session cache, are not inserted into the normal installed-content database and do not automatically remount after restart. Installed content with the same ID cannot be silently shadowed by a local developer package.
+Yerel RCC dosyaları oturum önbelleğine kopyalanır, normal kurulu içerik veritabanına eklenmez ve yeniden başlatma sonrasında otomatik olarak yeniden bağlanmaz. Aynı kimliğe sahip kurulu içerik, yerel bir geliştirici paketi tarafından sessizce gölgelenemez.
 
-The current production integration supports scoped `lmg_...` developer credentials as a session-only fallback. Raw developer credentials are not intentionally persisted to QSettings/disk. A full browser-to-native-app OAuth callback remains a separate backend integration concern.
+Mevcut üretim entegrasyonu, oturum süresince kullanılan geri dönüş yöntemi olarak kapsamı belirlenmiş `lmg_...` geliştirici kimlik bilgilerini destekler. Ham geliştirici kimlik bilgileri QSettings/diske bilerek kaydedilmez. Tarayıcıdan yerel uygulamaya tam OAuth geri çağrısı, ayrı bir arka uç entegrasyonu konusu olmaya devam eder.
 
-## Publisher trust model
+## Yayıncı güven modeli
 
-Publisher status is a **trust property**, not a manifest preference.
+Yayıncı durumu bir manifest tercihi değil, **güven özelliğidir**.
 
-| Badge | Meaning |
-| --- | --- |
-| Gold / Official | YoungLion-authoritative official publication |
-| Green / Verified Native/L3 | verified publisher with explicit higher native permission |
-| Blue / Verified | verified publisher |
-| Unverified | no authoritative verification |
+| Rozet | Anlamı |
+|---|---|
+| Gold / Resmî | YoungLion tarafından yetkilendirilmiş resmî yayın |
+| Green / Doğrulanmış Native/L3 | açıkça daha yüksek yerel kod iznine sahip doğrulanmış yayıncı |
+| Blue / Doğrulanmış | doğrulanmış yayıncı |
+| Doğrulanmamış | yetkili doğrulama yok |
 
-Legacy admin-only canonical catalog rows that predate modern publisher metadata are compatibility-mapped to Official. This fallback is restricted to the canonical YoungLion catalog boundary; a custom/third-party catalog cannot gain a Gold badge by copying old response fields.
+Modern yayıncı üstverisinden önceki eski, yalnızca yönetici yetkili kanonik katalog satırları uyumluluk amacıyla Resmî olarak eşlenir. Bu geri dönüş yalnızca kanonik YoungLion katalog sınırıyla kısıtlıdır; özel/üçüncü taraf bir katalog eski yanıt alanlarını kopyalayarak Gold rozeti alamaz.
 
-## Theme system
+## Tema sistemi
 
-The host owns one active theme. Games consume semantic aliases such as background, surface, text, border, accent, status, button and gameplay roles rather than maintaining a second theme engine. v0.7 adds canonical spacing, radius, touch-target, icon-size, typography, animation and effect tokens while retaining legacy aliases.
+Ana uygulama tek bir etkin temaya sahiptir. Oyunlar ikinci bir tema motoru tutmak yerine arka plan, yüzey, metin, kenarlık, vurgu, durum, düğme ve oynanış rolleri gibi anlamsal takma adları kullanır. v0.7, eski takma adları korurken standart boşluk, köşe yarıçapı, dokunma hedefi, simge boyutu, tipografi, animasyon ve efekt belirteçleri ekler.
 
-Runtime theme changes should propagate without forcing a game restart when the game uses the host facade correctly.
+Oyun ana uygulama arayüzünü doğru kullandığında çalışma zamanındaki tema değişiklikleri oyunu yeniden başlatmaya gerek kalmadan aktarılmalıdır.
 
-## Localization
+## Yerelleştirme
 
-The host normalizes locale values, supports deterministic fallback and propagates runtime language changes. English source strings are the canonical fallback. Missing translations are reported rather than filled with fake translated text.
+Ana uygulama yerel ayar değerlerini normalleştirir, belirleyici geri dönüşü destekler ve çalışma zamanındaki dil değişikliklerini aktarır. İngilizce kaynak dizeleri kanonik geri dönüş dilidir. Eksik çeviriler sahte çevrilmiş metinlerle doldurulmak yerine raporlanır.
 
-Minimum ecosystem target languages include English, Turkish, Azerbaijani, Russian, German, French, Spanish, Portuguese, Chinese and Japanese; actual per-string coverage is reported by the validator.
+Ekosistemin asgari hedef dilleri İngilizce, Türkçe, Azerbaycanca, Rusça, Almanca, Fransızca, İspanyolca, Portekizce, Çince ve Japoncayı içerir; gerçek dize bazlı kapsam doğrulayıcı tarafından raporlanır.
 
 ```bash
 python3 tools/validate_i18n.py
 ```
 
-## Save and lifecycle
+## Kayıt ve yaşam döngüsü
 
-Built-in games use the current lifecycle and atomic GameSave service to restore unfinished boards/hands after background, close and restart. Player actions create coalesced checkpoints. Existing statistics and records are preserved. A pending Memory mismatch settles on restore, and Reaction Tap invalidates active timing rounds to keep measurements fair. Invalid/future built-in snapshots are preserved instead of overwritten. External games persist their own state through GameSave. Game state and application settings are intentionally different concerns. Settings may use host settings storage; game save data goes through `GameSave` and atomic persistence paths.
+Yerleşik oyunlar, arka plana geçiş, kapatma ve yeniden başlatma sonrasında tamamlanmamış tahtaları/elleri geri yüklemek için mevcut yaşam döngüsünü ve atomik GameSave hizmetini kullanır. Oyuncu eylemleri birleştirilmiş kontrol noktaları oluşturur. Mevcut istatistikler ve kayıtlar korunur. Bekleyen bir Memory eşleşmezliği geri yükleme sırasında sonuçlandırılır; Reaction Tap ise ölçümlerin adil kalması için etkin zamanlama turlarını geçersiz kılar. Geçersiz/geleceğe ait yerleşik anlık görüntüler üzerine yazılmak yerine korunur. Harici oyunlar kendi durumlarını GameSave üzerinden saklar. Oyun durumu ve uygulama ayarları bilerek farklı konulardır. Ayarlar ana uygulamanın ayar depolamasını kullanabilir; oyun kayıt verileri ise GameSave ve atomik kalıcılık yollarından geçer.
 
-Lifecycle events use forced-save paths where a normal dirty optimization could otherwise lose a just-completed action. Background/close behavior is therefore treated as a durability boundary rather than a cosmetic callback.
+Normal bir değişiklik denetimi optimizasyonunun az önce tamamlanmış bir eylemi kaybettirebileceği durumlarda yaşam döngüsü olayları zorunlu kayıt yollarını kullanır. Bu nedenle arka plana geçiş/kapatma davranışı, görsel bir geri çağrı değil dayanıklılık sınırı olarak ele alınır.
 
-## Audio, haptics and input
+## Ses, dokunsal geri bildirim ve giriş
 
-Normal and release builds require Qt Multimedia. Deliberate headless builds may disable it with `LEOMINIGAMES_ENABLE_AUDIO=OFF`; the host then reports audio unavailable. Dynamic effects are lazily allocated and bounded.
+Normal ve sürüm derlemeleri Qt Multimedia gerektirir. Bilerek başsız hazırlanan derlemeler `LEOMINIGAMES_ENABLE_AUDIO=OFF` ile bunu devre dışı bırakabilir; bu durumda ana uygulama sesin kullanılamadığını bildirir. Dinamik efektler gerektiğinde oluşturulur ve sınırlandırılır.
 
-Android haptics use the Qt Android context and fail safely when vibrator capability is unavailable.
+Android dokunsal geri bildirimi Qt Android bağlamını kullanır ve titreşim yeteneği kullanılamadığında güvenli biçimde başarısız olur.
 
-Keyboard input centralizes physical WASD handling so AZ/TR/DE/RU keyboard layouts are not expected to hard-code their own duplicated scan-code logic. Arrow keys remain a logical fallback. Mobile games should provide touch/swipe/drag controls appropriate to their genre.
+Klavye girişi, AZ/TR/DE/RU klavye düzenlerinin kendi yinelenen tarama kodu mantığını sabit kodlamasını gerektirmemek için fiziksel WASD işlemesini merkezîleştirir. Ok tuşları mantıksal geri dönüş seçeneği olmaya devam eder. Mobil oyunlar türlerine uygun dokunma/kaydırma/sürükleme denetimleri sunmalıdır.
 
-## Security model
+## Güvenlik modeli
 
-Security boundaries include:
+Güvenlik sınırları şunları içerir:
 
-- canonical-origin publisher trust;
-- RCC ID/entry/path/size/hash validation;
-- legacy namespace containment;
-- isolated external QML engine;
-- scoped Settings/Audio/Logger service facades;
-- session-only Developer RCC mounts;
-- no local-manifest native/L3 authority;
-- bounded stats/achievement/save files;
-- native plugin review/hash checks;
-- mobile native-loading restrictions;
-- explicit network capability for modern external packages.
+- kanonik kaynak üzerinden yayıncı güveni;
+- RCC kimliği/giriş/yol/boyut/özet doğrulaması;
+- eski ad alanlarının sınırlandırılması;
+- yalıtılmış harici QML motoru;
+- kapsamı belirlenmiş Settings/Audio/Logger hizmet arayüzleri;
+- yalnızca oturum süresince kullanılan Geliştirici RCC bağlamaları;
+- yerel manifestten Native/L3 yetkisi verilmemesi;
+- sınırlandırılmış istatistik/başarım/kayıt dosyaları;
+- yerel eklenti inceleme/özet denetimleri;
+- mobil yerel kod yükleme kısıtlamaları;
+- modern harici paketler için açık ağ yeteneği.
 
-Compatibility is not implemented by restoring unrestricted raw host QObject access.
+Uyumluluk, sınırsız ham ana uygulama QObject erişimini geri getirerek sağlanmaz.
 
-See [`SECURITY.md`](SECURITY.md) and [`BUG_HUNTER_AUDIT.md`](BUG_HUNTER_AUDIT.md).
+[SECURITY.md](SECURITY.md) ve [BUG_HUNTER_AUDIT.md](BUG_HUNTER_AUDIT.md) dosyalarına bakın.
 
-## Building
+## Derleme
 
-### Requirements
+### Gereksinimler
 
 - CMake 3.21+
-- C++20 compiler
-- Qt 6.8 minimum
-- Qt Core, Gui, Qml, Quick, QuickControls2, Network and Svg
-- Qt Multimedia optional
-- Ninja recommended where supported
+- C++20 derleyicisi
+- En az Qt 6.8
+- Qt Core, Gui, Qml, Quick, QuickControls2, Network ve Svg
+- Qt Multimedia isteğe bağlı
+- Desteklendiği yerlerde Ninja önerilir
 
-Local development currently uses Qt 6.11.1 successfully. GitHub Actions intentionally uses Qt 6.10.2 because the current `install-qt-action`/aqt path has been more reliable against that public binary repository. **This is a CI tooling choice, not a downgrade of LeoMiniGames' Qt 6.11 support.**
+Yerel geliştirme şu anda Qt 6.11.1 ile başarıyla yürütülmektedir. GitHub Actions, mevcut `install-qt-action`/aqt yolunun bu genel ikili dosya deposunda daha güvenilir olması nedeniyle bilerek Qt 6.10.2 kullanır. **Bu bir CI araç tercihi olup LeoMiniGames'in Qt 6.11 desteğinin düşürüldüğü anlamına gelmez.**
 
-### Desktop quick build
+### Masaüstü için hızlı derleme
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
@@ -360,47 +359,46 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-Platform-specific details are documented in [`BUILDING.md`](BUILDING.md), [`docs/BUILDING.md`](docs/BUILDING.md) and [`BUILD_MATRIX.md`](BUILD_MATRIX.md).
+Platforma özgü ayrıntılar [BUILDING.md](BUILDING.md), [docs/BUILDING.md](docs/BUILDING.md) ve [BUILD_MATRIX.md](BUILD_MATRIX.md) dosyalarında belgelenmiştir.
 
+### Windows kurulum aracı davranışı
 
-### Windows installer behavior
+QtIFW Setup, Modern başlık logosu ile sayfa listesi görselini üst üste koymak yerine tek bir koyu Classic tarzı sihirbaz kullanır. Mevcut kurulumlar hedef dizin adımından önce tespit edilir ve **Güncelle**, **Onar / Yeniden Kur**, **Değiştir** ve **Kaldır** işlemleri sunulur. Yeni kurulumlarda Masaüstü, Başlat Menüsü ve Bakım Aracı kısayolları ayrı ayrı seçilebilir; Hazır sayfası kurulacak bileşeni/derlemeyi açıkça belirtir.
 
-The QtIFW Setup uses a single dark Classic-style wizard rather than stacking a Modern header logo and a page-list image. Existing installations are detected before the target-directory step and expose **Update**, **Repair / Reinstall**, **Modify**, and **Uninstall** actions. New installs expose separate Desktop, Start Menu, and Maintenance Tool shortcut choices, and the Ready page explicitly identifies the component/build being installed.
+Windows x86_64, Intel ve AMD işlemciler için ortak bir 64 bit komut kümesi mimarisidir; bu nedenle temel paket her iki üreticiyi de destekler. Daha yeni Intel/AMD CPU'lar için ikinci bir x86_64 AVX2 paketi üretilir; ARM64 ayrı kalır. Qt 6 Windows ana uygulaması, bu yapılandırma resmî olarak desteklenen bir Qt 6 Windows hedefi olmadığı için 32 bit x86 paketi yayımlamaz.
 
-Windows x86_64 is a shared 64-bit ISA for Intel and AMD processors, so the baseline package supports both vendors. A second x86_64 AVX2 package is produced for newer Intel/AMD CPUs, and ARM64 remains separate. The Qt 6 Windows host does not publish a 32-bit x86 package because that configuration is not an officially supported Qt 6 Windows target.
+## Güncelleme hizmeti sınırı
 
-## Update service boundary
+Uygulama güncelleme keşfi ve indirmeleri doğrudan GitHub üzerinden değil, `https://leominigames.younglion.xyz` üzerinden çözülür. Arka uç şu anda upstream sağlayıcısı olarak YoungLionOrganization/LeoMiniGames GitHub deposunu kullanır; ancak istemciler sürümlenmiş `leominigames-update-v1` sözleşmesini ve arka uç üzerinden yönlendirilen paket/QtIFW URL'lerini kullanır. Bu yaklaşım, gelecekte R2'ye veya başka bir dağıtım arka ucuna geçişin sunucu tarafında yapılmasını sağlar. [docs/UPDATES.md](docs/UPDATES.md) dosyasına bakın.
 
-Application update discovery and downloads are resolved through `https://leominigames.younglion.xyz`, not directly through GitHub. The backend currently uses the YoungLionOrganization/LeoMiniGames GitHub repository as its upstream provider, but clients consume the versioned `leominigames-update-v1` contract and backend-proxied package/QtIFW URLs. This keeps a future move to R2 or another distribution backend server-side. See [`docs/UPDATES.md`](docs/UPDATES.md).
+## Sürüm paketleri
 
-## Release artifacts
+**Build Release Artifacts**, elle çalıştırılan bir derleme iş akışıdır. Tek başına GitHub Release yayımlamaz; bunun yerine platform paketlerini ve iki dahili birleştirme paketini üretir:
 
-**Build Release Artifacts** is a manual build workflow. It does not publish a GitHub Release by itself; instead it produces platform artifacts plus two internal aggregation artifacts:
+- `release-assets` — doğrulanmış herkese açık Release içeriği;
+- `update-repositories` — Bakım Aracı tarafından kullanılan Windows QtIFW depoları.
 
-- `release-assets` — the validated public Release payload;
-- `update-repositories` — the Windows QtIFW repositories used by Maintenance Tool.
+v0.7.4 herkese açık paket izin listesi 39 dosya içerir: kaynak ZIP'i; altı Windows ZIP/Setup dosyası; üç Linux taşınabilir tarball, üç AppImage, üç Setup.run kurucusu, beş yerel tarball, iki DEB, iki RPM, bir Arch paketi ve iki Flatpak paketi; altı macOS ZIP/DMG dosyası ve beş Android APK'sı. [Linux paket seçeneklerine](docs/LINUX_PACKAGES.md) bakın. AAB'ler, imzasız Apple test paketleri, sağlama toplamı/yasal yan dosyaları ve QtIFW depo dahili dosyaları herkese açık paketlerin dışında tutulur.
 
-The v0.7.4 public asset allowlist contains 39 files: source ZIP; six Windows ZIP/Setup files; three Linux portable tarballs, three AppImages, three Setup.run installers, five native tarballs, two DEBs, two RPMs, one Arch package and two Flatpak bundles; six macOS ZIP/DMG files; and five Android APKs. See [Linux package choices](docs/LINUX_PACKAGES.md). AABs, unsigned Apple test bundles, checksum/legal sidecars and QtIFW repository internals remain excluded from public assets.
-
-Windows packaging runs `windeployqt` before creating the portable archive. QtIFW produces hybrid installers so the installed Maintenance Tool can later consume the published update repository.
+Windows paketleme, taşınabilir arşiv oluşturulmadan önce `windeployqt` çalıştırır. QtIFW, kurulu Bakım Aracı'nın daha sonra yayımlanmış güncelleme deposunu kullanabilmesi için hibrit kurucular üretir.
 
 ## GitHub Actions
 
-Three workflows form the release pipeline:
+Üç iş akışı sürüm hattını oluşturur:
 
-1. `ci.yml` — automatic push/PR validation and cross-platform build/test coverage.
-2. `build-artifacts.yml` — manual exact-source artifact generation; its version is checked against CMake and `release/release.json`.
-3. `publish-release.yml` — manual release gate with `validate` and `publish` modes.
+1. `ci.yml` — otomatik push/PR doğrulaması ve platformlar arası derleme/test kapsamı.
+2. `build-artifacts.yml` — tam kaynak kodundan elle paket üretimi; sürümü CMake ve `release/release.json` ile karşılaştırılır.
+3. `publish-release.yml` — `validate` ve `publish` kiplerine sahip elle çalıştırılan sürüm kapısı.
 
-The safe operator flow is: get `main` green → run **Build Release Artifacts** from `main` → run **Publish Release** once with `mode=validate` → run it again with `mode=publish` → approve the `release` Environment deployment if GitHub asks for approval. A `validate` run intentionally shows **Publish approved release** as **Skipped**; that is expected and does not mean the workflow is stuck.
+Güvenli operatör akışı şöyledir: `main` dalını yeşil duruma getir → `main` üzerinden **Build Release Artifacts** çalıştır → `mode=validate` ile **Publish Release** çalıştır → `mode=publish` ile yeniden çalıştır → GitHub onay isterse `release` Environment dağıtımını onayla. Bir `validate` çalıştırmasının **Publish approved release** adımını **Skipped** göstermesi bilerek böyledir; bu, iş akışının takıldığı anlamına gelmez.
 
-If `main` changes after preflight but before environment approval, publish fails closed and must be restarted against the new exact SHA.
+Ön kontrol ile Environment onayı arasında `main` değişirse yayımlama güvenli biçimde durur ve yeni tam SHA üzerinden yeniden başlatılmalıdır.
 
-Full instructions and troubleshooting are in [`docs/GITHUB_RELEASES.md`](docs/GITHUB_RELEASES.md). Update architecture is documented in [`docs/UPDATES.md`](docs/UPDATES.md).
+Tam talimatlar ve sorun giderme [docs/GITHUB_RELEASES.md](docs/GITHUB_RELEASES.md) dosyasındadır. Güncelleme mimarisi [docs/UPDATES.md](docs/UPDATES.md) içinde belgelenmiştir.
 
-## Android signing in GitHub Actions
+## GitHub Actions üzerinde Android imzalama
 
-Never commit the `.jks`/`.keystore` file. Configure these GitHub Actions repository secrets:
+`.jks`/`.keystore` dosyasını asla depoya commit etmeyin. Şu GitHub Actions depo sırlarını yapılandırın:
 
 ```text
 ANDROID_KEYSTORE_BASE64
@@ -409,21 +407,21 @@ ANDROID_KEYSTORE_PASSWORD
 ANDROID_KEY_PASSWORD
 ```
 
-The workflow decodes the keystore into the runner's temporary directory with restricted permissions, exports Qt signing variables, builds the artifact, and discards the ephemeral runner afterwards.
+İş akışı anahtar deposunu kısıtlı izinlerle çalıştırıcının geçici dizinine çözer, Qt imzalama değişkenlerini dışa aktarır, paketi derler ve ardından geçici çalıştırıcıyı sonlandırır.
 
-Keep the same upload/distribution key when application update compatibility requires signature continuity.
+Uygulama güncelleme uyumluluğu imza sürekliliği gerektirdiğinde aynı yükleme/dağıtım anahtarını koruyun.
 
-## Source-available distribution
+## Kaynak kodu erişilebilir dağıtım
 
-LeoMiniGames host/core is licensed under **`LicenseRef-LMG-SAPEL-1.0`**, the LeoMiniGames Source-Available Publisher Ecosystem License 1.0 in [`LICENSE`](LICENSE). It is source-available, but it is **not** OSI Open Source or Free Software. Redistribution, mirrors, rebranded builds and unofficial releases are restricted by the license.
+LeoMiniGames ana uygulaması/çekirdeği, [LICENSE](LICENSE) içindeki LeoMiniGames Source-Available Publisher Ecosystem License 1.0 olan **`LicenseRef-LMG-SAPEL-1.0`** kapsamında lisanslanmıştır. Kaynak kodu erişilebilirdir; ancak **OSI Açık Kaynak veya Özgür Yazılım değildir**. Yeniden dağıtım, aynalar, yeniden markalanmış derlemeler ve resmî olmayan sürümler lisans tarafından kısıtlanır.
 
-The repository retains a tracker-free/privacy-oriented Android build profile, but that profile is not an official F-Droid build. Current source-available editions are not eligible for the official F-Droid main repository. See [`docs/F_DROID_TRANSITION.md`](docs/F_DROID_TRANSITION.md).
+Depo, izleyici içermeyen/gizlilik odaklı bir Android derleme profilini korur; ancak bu profil resmî bir F-Droid derlemesi değildir. Kaynak kodu erişilebilir mevcut sürümler, resmî F-Droid ana deposuna uygun değildir. [docs/F_DROID_TRANSITION.md](docs/F_DROID_TRANSITION.md) dosyasına bakın.
 
-Earlier public copies that were validly distributed under GPL terms retain the rights already granted for those copies; the new license does not retroactively revoke them. See [`LICENSE_HISTORY.md`](LICENSE_HISTORY.md) and [`MIGRATION_FROM_GPL.md`](MIGRATION_FROM_GPL.md).
+GPL koşulları altında geçerli biçimde dağıtılmış önceki herkese açık kopyalar, bu kopyalar için daha önce verilmiş hakları korur; yeni lisans bu hakları geriye dönük olarak iptal etmez. [LICENSE_HISTORY.md](LICENSE_HISTORY.md) ve [MIGRATION_FROM_GPL.md](MIGRATION_FROM_GPL.md) dosyalarına bakın.
 
-## Validation and QA
+## Doğrulama ve kalite güvencesi
 
-Static validators:
+Statik doğrulayıcılar:
 
 ```bash
 python3 tools/source_guard.py
@@ -436,56 +434,55 @@ python3 tools/audit_prebuilt_binaries.py
 python3 tools/validate_v071.py
 ```
 
-Qt-enabled CTest adds compiled/runtime-oriented checks including RCC compatibility fixtures. Static PASS is not presented as physical-device verification. Gamer/QA reports explicitly distinguish code review, CI configuration and actual hardware testing.
+Qt etkin CTest, RCC uyumluluk fikstürleri dâhil derlenmiş/çalışma zamanı odaklı denetimler ekler. Statik PASS sonucu fiziksel cihaz doğrulaması olarak sunulmaz. Oyuncu/QA raporları kod incelemesini, CI yapılandırmasını ve gerçek donanım testlerini açıkça birbirinden ayırır.
 
-## Repository layout
+## Depo yapısı
 
 ```text
-.github/              Actions, issue/PR templates, CODEOWNERS
-android/              Android package template/resources
-docs/                 architecture/build/SDK documentation
-fastlane/             Android store metadata and graphics
-installer/             Qt Installer Framework configuration
-licenses/              SDK and Publisher Package licensing material
-mod-sdk/               RCC mod/game examples and SDK resources
-plugins/builtin/       built-in native games
-qml/                   application and reusable QML components
-resources/             app resources/branding/audio
-src/core/              host runtime/services
-src/sdk/               public native SDK boundary
-tests/                 CTest and compatibility fixtures
-theme-sdk/             theme authoring resources
-tools/                 validators and packaging helpers
+.github/              Actions, issue/PR şablonları, CODEOWNERS
+android/              Android paket şablonu/kaynakları
+docs/                 mimari/derleme/SDK belgeleri
+fastlane/             Android mağaza üstverileri ve görselleri
+installer/            Qt Installer Framework yapılandırması
+licenses/              SDK ve Yayıncı Paketi lisans materyalleri
+mod-sdk/               RCC mod/oyun örnekleri ve SDK kaynakları
+plugins/builtin/       yerleşik yerel oyunlar
+qml/                   uygulama ve yeniden kullanılabilir QML bileşenleri
+resources/             uygulama kaynakları/markalama/ses
+src/core/              ana uygulama çalışma zamanı/hizmetleri
+src/sdk/               genel yerel SDK sınırı
+tests/                 CTest ve uyumluluk fikstürleri
+theme-sdk/             tema oluşturma kaynakları
+tools/                 doğrulayıcılar ve paketleme araçları
 ```
 
-## Contributing and licensing
+## Katkıda bulunma ve lisanslama
 
-LeoMiniGames host/core uses **`LicenseRef-LMG-SAPEL-1.0`**. Only files explicitly marked **`LicenseRef-YoungLion-LMG-SDK-1.0`** receive the separate developer SDK grant. Eligible independent Publisher Packages can use their own accepted license, a recognized open-source license, or **`LicenseRef-YoungLion-Publisher-Package-1.0`** where applicable.
+LeoMiniGames ana uygulaması/çekirdeği **`LicenseRef-LMG-SAPEL-1.0`** kullanır. Yalnızca açıkça **`LicenseRef-YoungLion-LMG-SDK-1.0`** olarak işaretlenmiş dosyalar ayrı geliştirici SDK lisansını alır. Uygun bağımsız Yayıncı Paketleri kendi kabul edilen lisanslarını, tanınmış bir açık kaynak lisansını veya geçerli olduğu durumlarda **`LicenseRef-YoungLion-Publisher-Package-1.0`** lisansını kullanabilir.
 
-Publisher trust, Official/Verified status and Native/L3 permission are separate from copyright licensing and remain backend-authoritative; package metadata cannot self-grant them. Publishing through YoungLion is additionally governed by [`docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md`](docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md), and Native/L3 uses the separate addendum.
+Yayıncı güveni, Resmî/Doğrulanmış durumu ve Native/L3 izni telif hakkı lisansından ayrıdır ve arka uç tarafından yetkilendirilir; paket üstverileri bu izinleri kendiliğinden veremez. YoungLion üzerinden yayımlama ayrıca [docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md](docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md) hükümlerine tabidir; Native/L3 için ayrı ek koşullar kullanılır.
 
-Contributions should follow [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CONTRIBUTOR_LICENSE_AGREEMENT.md`](CONTRIBUTOR_LICENSE_AGREEMENT.md). Third-party/Qt obligations remain separate; see [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md) and [`docs/QT_LGPL_COMPLIANCE.md`](docs/QT_LGPL_COMPLIANCE.md). Security-sensitive issues should follow [`SECURITY.md`](SECURITY.md).
+Katkılar [CONTRIBUTING.md](CONTRIBUTING.md) ve [CONTRIBUTOR_LICENSE_AGREEMENT.md](CONTRIBUTOR_LICENSE_AGREEMENT.md) belgelerine uygun olmalıdır. Üçüncü taraf/Qt yükümlülükleri ayrıdır; [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) ve [docs/QT_LGPL_COMPLIANCE.md](docs/QT_LGPL_COMPLIANCE.md) dosyalarına bakın. Güvenlik açısından hassas sorunlar [SECURITY.md](SECURITY.md) yönergelerine göre bildirilmelidir.
 
-## Project links
+## Proje bağlantıları
 
-- Website: <https://leominigames.younglion.xyz>
-- Source: <https://github.com/YoungLionOrganization/LeoMiniGames>
-- Issues: <https://github.com/YoungLionOrganization/LeoMiniGames/issues>
-- Release documentation: [`RELEASES.md`](RELEASES.md)
-- Compatibility report: [`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md)
+- Web sitesi: <https://leominigames.younglion.xyz>
+- Kaynak kodu: <https://github.com/YoungLionOrganization/LeoMiniGames>
+- Sorunlar: <https://github.com/YoungLionOrganization/LeoMiniGames/issues>
+- Sürüm belgeleri: [`RELEASES.md`](RELEASES.md)
+- Uyumluluk raporu: [`COMPATIBILITY_REPORT.md`](COMPATIBILITY_REPORT.md)
 
 ---
 
-LeoMiniGames aims to be more than a launcher that merely builds: the target is a stable, modular, backward-compatible and genuinely playable ecosystem across desktop and mobile platforms.
+LeoMiniGames yalnızca derleme yapan bir başlatıcıdan fazlası olmayı hedefler: amaç, masaüstü ve mobil platformlarda kararlı, modüler, geriye dönük uyumlu ve gerçekten oynanabilir bir ekosistem sunmaktır.
 
+## Lisanslama mimarisi
 
-## Licensing architecture
-
-- **Host/core:** `LicenseRef-LMG-SAPEL-1.0` (`LICENSE`)
-- **Explicit SDK files:** `LicenseRef-YoungLion-LMG-SDK-1.0`
-- **Optional proprietary Publisher Package license:** `LicenseRef-YoungLion-Publisher-Package-1.0`
-- **Publisher service terms:** `docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md`
+- **Ana uygulama/çekirdek:** `LicenseRef-LMG-SAPEL-1.0` (`LICENSE`)
+- **Açıkça belirtilmiş SDK dosyaları:** `LicenseRef-YoungLion-LMG-SDK-1.0`
+- **İsteğe bağlı özel Yayıncı Paketi lisansı:** `LicenseRef-YoungLion-Publisher-Package-1.0`
+- **Yayıncı hizmet koşulları:** `docs/YOUNGLION_DEVELOPER_PUBLISHER_TERMS_1.0.md`
 - **Native/L3:** `docs/NATIVE_L3_PUBLISHER_ADDENDUM_1.0.md`
-- **Historical grants:** documented in `LICENSE_HISTORY.md`; prior valid GPL grants are not retroactively revoked.
+- **Geçmiş lisans hakları:** `LICENSE_HISTORY.md` içinde belgelenmiştir; daha önce geçerli biçimde verilmiş GPL hakları geriye dönük olarak iptal edilmez.
 
-Qt and other third-party components remain governed by their own licenses.
+Qt ve diğer üçüncü taraf bileşenler kendi lisanslarına tabi olmaya devam eder.
