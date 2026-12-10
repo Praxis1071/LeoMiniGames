@@ -1,5 +1,5 @@
-# Backward-compatibility regression corpus
+# Geriye dönük uyumluluk regresyon kümesi
 
-These source fixtures model the package/API surfaces that LeoMiniGames v0.5.x and v0.6.x exposed. `v0_5_canonical`, `v0_5_legacy_prefix`, and `v0_6_services` must remain accepted; `v0_7_modern` exercises explicit API negotiation; `malicious_legacy_namespace` must remain rejected because it escapes its `/mods/<id>` namespace.
+Bu kaynak fikstürleri, LeoMiniGames v0.5.x ve v0.6.x sürümlerinin sunduğu paket/API yüzeylerini modeller. `v0_5_canonical`, `v0_5_legacy_prefix` ve `v0_6_services` kabul edilmeye devam etmelidir; `v0_7_modern` açık API uzlaşmasını sınar; `malicious_legacy_namespace` ise `/mods/<id>` ad alanının dışına çıktığı için reddedilmelidir.
 
-The static validator runs without Qt. On a Qt-enabled build machine, `tools/build_compat_fixtures.sh` can compile the positive fixtures to RCC and runtime tests can mount them through `RccPackageInspector`.
+Statik doğrulayıcı Qt olmadan çalışır. Qt etkin bir derleme makinesinde `tools/build_compat_fixtures.sh`, olumlu fikstürleri RCC biçiminde derleyebilir; çalışma zamanı testleri de bunları `RccPackageInspector` üzerinden bağlayabilir.
