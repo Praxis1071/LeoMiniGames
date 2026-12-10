@@ -1,25 +1,25 @@
-# Documentation
+# Belgeler
 
-## Install and use
+## Kurulum ve kullanım
 
-- [Installation guide](INSTALLATION.md): package selection, Arch/Flatpak, upgrading, removal and user data.
-- [Linux packages](LINUX_PACKAGES.md): native formats, portable installer and lifecycle verification.
-- [Application updates](UPDATES.md): download selection and Windows Maintenance Tool.
-- [Current build matrix](../BUILD_MATRIX.md): toolchains, package formats and test limits.
+- [Kurulum kılavuzu](INSTALLATION.md): paket seçimi, Arch/Flatpak, yükseltme, kaldırma ve kullanıcı verileri.
+- [Linux paketleri](LINUX_PACKAGES.md): yerel biçimler, taşınabilir kurucu ve yaşam döngüsü doğrulaması.
+- [Uygulama güncellemeleri](UPDATES.md): indirme seçimi ve Windows Bakım Aracı.
+- [Güncel derleme matrisi](../BUILD_MATRIX.md): araç zincirleri, paket biçimleri ve test sınırları.
 
-## Build and contribute
+## Derleme ve katkıda bulunma
 
-- [Building](BUILDING.md), [contributing](../CONTRIBUTING.md) and [security reports](../SECURITY.md).
-- [SDK overview](sdk/OVERVIEW.md), [quickstart](sdk/QUICKSTART.md) and [API reference](sdk/API_REFERENCE.md).
-- [Release workflow](GITHUB_RELEASES.md), [published v0.7.4 notes](../release/notes/v0.7.4.md) and [published v0.7.3 notes](../release/notes/v0.7.3.md) and [implementation history](releases/V073_IMPLEMENTATION.md).
+- [Derleme](BUILDING.md), [katkıda bulunma](../CONTRIBUTING.md) ve [güvenlik bildirimleri](../SECURITY.md).
+- [SDK genel bakışı](sdk/OVERVIEW.md), [hızlı başlangıç](sdk/QUICKSTART.md) ve [API başvurusu](sdk/API_REFERENCE.md).
+- [Sürüm iş akışı](GITHUB_RELEASES.md), [yayımlanmış v0.7.4 notları](../release/notes/v0.7.4.md), [yayımlanmış v0.7.3 notları](../release/notes/v0.7.3.md) ve [uygulama geçmişi](releases/V073_IMPLEMENTATION.md).
 
-- [v0.7.5 development notes](../release/notes/v0.7.5.md).
-- [Linux runtime investigation](releases/V074_LINUX_RUNTIME.md): theme timing, image codecs, clean package environments and audio output.
+- [v0.7.5 geliştirme notları](../release/notes/v0.7.5.md).
+- [Linux çalışma zamanı incelemesi](releases/V074_LINUX_RUNTIME.md): tema zamanlaması, görsel codec'leri, temiz paket ortamları ve ses çıkışı.
 
-## Next work
+## Sıradaki çalışmalar
 
-- [Next patch priorities and package-layer groundwork](roadmap/NEXT_PATCHES.md).
-- [Qt 6.12 and HarmonyOS preparation](roadmap/HARMONYOS.md).
-- [Pixel image/model format groundwork](roadmap/PIXEL_FORMATS.md).
+- [Sonraki yama öncelikleri ve paket katmanı hazırlıkları](roadmap/NEXT_PATCHES.md).
+- [Qt 6.12 ve HarmonyOS hazırlıkları](roadmap/HARMONYOS.md).
+- [Pixel görsel/model biçimi hazırlıkları](roadmap/PIXEL_FORMATS.md).
 
-Documents under `releases/` and root audit reports record the state at their stated date/commit. Earlier unchecked plans and historical failures are not the current source status. Use the exact candidate's Actions results, source-bound package evidence and disclosed device-test limits for publication decisions; manual QA is optional and remains strictly validated when supplied. The `deployment/` folder contains historical backend reference material; the active backend is maintained separately.
+`releases/` altındaki belgeler ve kök dizindeki denetim raporları, belirtilen tarih/commit anındaki durumu kaydeder. Önceki, tamamlanmamış planlar ve tarihsel hatalar güncel kaynak durumu değildir. Yayımlama kararlarında tam sürüm adayının Actions sonuçlarını, kaynak koduna bağlı paket kanıtlarını ve açıklanmış cihaz testi sınırlarını kullanın; elle QA isteğe bağlıdır ve sunulduğunda sıkı biçimde doğrulanmaya devam eder. `deployment/` klasörü geçmişe ait arka uç referans materyallerini içerir; etkin arka uç ayrı olarak sürdürülür.
