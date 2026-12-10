@@ -1,10 +1,10 @@
-# Disabled legacy F-Droid submission directory
+# Devre dışı bırakılmış eski F-Droid gönderim dizini
 
 LMG_LEGACY_TOMBSTONE
 
-This legacy path is retained only to make archive-overwrite migrations safe.
-It is **not** a current license, distribution grant, F-Droid submission recipe, or developer policy.
+Bu eski yol yalnızca arşiv üzerine yazma geçişlerini güvenli kılmak amacıyla korunur.
+Bu içerik güncel bir lisans, dağıtım izni, F-Droid gönderim tarifi veya geliştirici politikası **değildir**.
 
-Current authoritative material: `docs/F_DROID_TRANSITION.md`.
+Güncel ve yetkili materyal: `docs/F_DROID_TRANSITION.md`.
 
-Do not rely on historical text formerly stored at this path for current LeoMiniGames releases.
+Güncel LeoMiniGames sürümleri için bu konumda daha önce bulunan tarihsel metinlere güvenmeyin.
